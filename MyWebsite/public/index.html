@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Little Corner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&family=Playfair+Display:wght@600;800&family=Rock+Salt&family=PT+Sans+Narrow&family=Zeyada&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #03050c;
+    --card: rgba(28, 7, 11, .80);
+    --line: #571d27;
+    --text: #e6f4fa;
+    --muted: #8aa9bd;
+    --accent: #29cfe8;
+  }
+  * { box-sizing: border-box; margin: 0; }
+
+  /* fixed space background: it stays put while the page scrolls */
+  html { background: #02030a; cursor: url("cursor.cur"), auto; }
+  a, summary, label, select, [role=button], input[type=range], input[type=color] { cursor: url("cursor.cur"), pointer; }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background: #02030a url("Resources/body-background.jpg") 85% 20% / cover no-repeat;
+  }
+  body {
+    background: transparent;
+    color: var(--text);
+    font-family: 'Karla', sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 0 16px 64px; }
+
+  /* banner + nav */
+  header { text-align: center; padding: 48px 0 20px; }
+  header small { font-family: 'Rock Salt', cursive; color: var(--muted); font-size: 14px; display: block; }
+  header h1 { color: #fff; font-family: 'Playfair Display', serif; font-size: clamp(34px, 9vw, 52px); font-weight: 800; margin-top: 6px; }
+  nav { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; background: #2e0c12; border: 1px solid var(--line); border-radius: 6px; padding: 6px; margin: 18px 0 28px; }
+  nav a { font-family: 'PT Sans Narrow', sans-serif; font-size: 18px; color: var(--text); text-decoration: none; padding: 4px 14px; border-radius: 4px; transition: background .2s; }
+  nav a:hover { background: var(--accent); color: #03121a; }
+
+  /* cards */
+  section { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 8px 30px rgba(0,0,0,.45); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+  h2 { font-family: 'Rock Salt', cursive; font-size: 18px; margin-bottom: 12px; }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 14px 0 4px; }
+  p { color: #c3d8e4; }
+  .tag { color: var(--muted); font-family: 'PT Sans Narrow', sans-serif; font-size: 18px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+
+  /* profile */
+  .profile { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; }
+  .avatar { width: 120px; height: 120px; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(135deg, #4a0e18, #3a1226); display: grid; place-items: center; font-size: 40px; }
+  .avatar { overflow: hidden; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .profile .name { font-family: 'Rock Salt', cursive; font-size: 20px; }
+  .profile .meta { color: var(--muted); font-size: 14px; }
+  @media (max-width: 440px) { .profile { grid-template-columns: 1fr; text-align: center; } .avatar { margin: 0 auto; } }
+
+  /* featured song */
+  .song { display: flex; align-items: center; gap: 14px; }
+  .song { gap: 18px; }
+  .cover { width: clamp(120px, 32vw, 170px); aspect-ratio: 1 / 1; flex-shrink: 0; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(135deg, #3a1226, #4a0e18); display: grid; place-items: center; font-size: 44px; color: var(--muted); overflow: hidden; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .song b { display: block; font-size: 20px; }
+  .song span, .mini span { display: block; }
+  .song span { color: var(--muted); font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
+  .mini { background: #2e0c12; border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 14px; }
+  .mini b { display: block; }
+  .mini span { color: var(--muted); font-size: 13px; }
+  .mini { display: flex; align-items: center; gap: 12px; }
+  .mini > div:last-child { min-width: 0; flex: 1; }
+  .mini b, .mini span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .thumb { width: 54px; height: 54px; flex-shrink: 0; border-radius: 6px; border: 1px solid var(--line); background: linear-gradient(135deg, #3a1226, #4a0e18); display: grid; place-items: center; color: var(--muted); font-size: 20px; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 14px; color: #c3d8e4; }
+  #interests { padding-bottom: 6px; }
+  #interests .chips { align-items: flex-start; }
+  .stack { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .sticker { width: 52px; height: 52px; object-fit: contain; display: block; }
+
+  /* posters */
+  .posters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .poster { aspect-ratio: 2 / 3; border-radius: 6px; border: 1px solid var(--line); display: grid; place-items: center; text-align: center; padding: 8px; font-size: 13px; color: var(--muted); background: linear-gradient(160deg, #3b1219, #1e080c); transition: transform .2s; }
+  .poster:hover { transform: translateY(-3px) rotate(-1deg); }
+  .poster.has-img { padding: 0; overflow: hidden; }
+  .poster.has-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+  /* ask box + canvas */
+  button.btn { margin-top: 8px; background: var(--text); color: #111; border: 0; border-radius: 6px; padding: 8px 16px; font: inherit; font-weight: 700; cursor: url("cursor.cur"), pointer; transition: background .2s, color .2s; }
+  button.btn:hover { background: var(--accent); color: #03121a; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 6px; min-height: 1.2em; }
+  .tools { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .tools input[type=color] { width: 36px; height: 28px; border: 0; background: none; padding: 0; cursor: url("cursor.cur"), pointer; }
+  canvas { width: 100%; height: auto; background: #fff; border-radius: 6px; touch-action: none; display: block; }
+
+  .portfolio { text-align: center; margin-top: 14px; }
+  .portfolio a { color: var(--muted); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; transition: color .2s; }
+  .portfolio a:hover { color: var(--accent); }
+  footer { text-align: center; font-family: 'Zeyada', cursive; font-size: 26px; color: var(--text); margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <small>Welcome traveler... in here, you are</small>
+    <h1>Safe In This House.</h1>
+  </header>
+
+  <nav>
+    <a href="#about">about</a>
+    <a href="#music">music</a>
+    <a href="#interests">interests</a>
+    <a href="#movies">movies</a>
+    <a href="#draw">draw</a>
+    <a href="lj-portfolio.html">portfolio</a>
+    <a href="https://media.tenor.com/c6ab-w2rXSYAAAAM/benefishial-beneficial.gif" target="_blank" rel="noopener noreferrer">grouper</a>
+  </nav>
+
+  <section id="about">
+    <div class="profile">
+      <div class="avatar"><img src="Resources/photo-of-lance-jiro.jpg" alt="Photo of Lance Jiro"></div>
+      <div>
+        <div class="name">⛥ Lance Jiro ✞</div>
+        <div class="meta">21 years old · he/they/any</div>
+        <p class="tag" style="margin-top:6px">Egalitarian, Metalhead, Wannabe Dad.</p>
+      </div>
+    </div>
+    <hr>
+    <p>Hi, I'm Lance Jiro! Write a short intro here: what you do, what you make, and what you're into right now.</p>
+    <p style="margin-top:10px">Add a second paragraph for values, causes, or anything else you want visitors to know about you.</p>
+  </section>
+
+  <section id="music">
+    <h2>Featured Song</h2>
+    <div class="song">
+      <div class="cover"><img src="https://i.scdn.co/image/ab67616d0000b27379010c68df3fc6f57ada136c" alt="Death Empress cover art"></div>
+      <div><b>Death Empress</b><span>Disembodied Tyrant / Synestia</span><span>The Poetic Edda</span></div>
+    </div>
+    <div class="cards">
+      <div class="mini" title="In The Shadow of the Horns · Darkthrone · A Blaze In The Northern Sky"><div class="thumb"><img src="https://i.scdn.co/image/ab67616d0000b273b19a335c2c059c02d5a25e45" alt="A Blaze In The Northern Sky album cover" loading="lazy"></div><div><b>In The Shadow of the Horns</b><span>Darkthrone</span><span>A Blaze In The Northern Sky</span></div></div>
+      <div class="mini" title="Revelator · Deafheaven · Lonely People With Power"><div class="thumb"><img src="https://i.scdn.co/image/ab67616d0000b27354ea0eefe3e605132df9d28b" alt="Lonely People With Power album cover" loading="lazy"></div><div><b>Revelator</b><span>Deafheaven</span><span>Lonely People With Power</span></div></div>
+      <div class="mini" title="Death Breath · Bring Me The Horizon · Suicide Season"><div class="thumb"><img src="https://i.scdn.co/image/ab67616d0000b273a78c069031d4774b4eeba639" alt="Suicide Season album cover" loading="lazy"></div><div><b>Death Breath</b><span>Bring Me The Horizon</span><span>Suicide Season</span></div></div>
+      <div class="mini" title="Blood and Thunder · Mastodon · Leviathan"><div class="thumb"><img src="https://i.scdn.co/image/ab67616d0000b27300388d66c87c2c0033849bfd" alt="Leviathan album cover" loading="lazy"></div><div><b>Blood and Thunder</b><span>Mastodon</span><span>Leviathan</span></div></div>
+      <div class="mini" title="Flying Whales · Gojira · From Mars to Sirius"><div class="thumb"><img src="https://i.scdn.co/image/ab67616d0000b27377f30d6531bfdeb33c1fccbf" alt="From Mars to Sirius album cover" loading="lazy"></div><div><b>Flying Whales</b><span>Gojira</span><span>From Mars to Sirius</span></div></div>
+      <div class="mini" title="A Fine Day to Die · Bathory · Blood Fire Death"><div class="thumb"><img src="https://i.scdn.co/image/ab67616d0000b27335f5af2b63ac3d5dee27972b" alt="Blood Fire Death album cover" loading="lazy"></div><div><b>A Fine Day to Die</b><span>Bathory</span><span>Blood Fire Death</span></div></div>
+    </div>
+    <h3>Favorite artists</h3>
+    <div class="chips"><span class="chip">Bring Me The Horizon</span><span class="chip">Deafheaven</span><span class="chip">Gojira</span><span class="chip">Spiritbox</span></div>
+    <h3>Current genres</h3>
+    <div class="chips"><span class="chip">Death Metal</span><span class="chip">Black Metal</span><span class="chip">Blackgaze</span></div>
+  </section>
+
+  <section id="interests">
+    <h2>My Interests!</h2>
+    <div class="chips"><span class="chip">Drawing</span><span class="chip">Listening to Music</span><span class="chip">Video Games</span><span class="chip">Gym</span><span class="chip">Fantasy</span><span class="chip">Marine Life</span></div>
+    <h3>Fandoms</h3>
+    <div class="chips"><span class="chip">Deadlock</span><span class="chip">UTDR</span><span class="chip">Frieren</span></div>
+    <h3>Favorite characters</h3>
+    <div class="chips"><div class="stack"><span class="chip">Niko (OneShot)</span><img class="sticker" src="https://media.tenor.com/8QTiEfTe1RoAAAAj/niko-oneshot.gif" alt="Niko from OneShot" loading="lazy"></div><div class="stack"><span class="chip">Siffrin</span><img class="sticker" src="https://media.tenor.com/M7X0NDvr--gAAAAj/in-stars-and-time-siffrin.gif" alt="Siffrin gif" loading="lazy"></div><div class="stack"><span class="chip">Kris Dreemurr</span><img class="sticker" src="https://media.tenor.com/DrEiczy_H-0AAAAj/kris-kris-deltarune.gif" alt="Kris Dreemurr gif" style="width:78px;height:78px;margin-top:-15px" loading="lazy"></div><div class="stack"><span class="chip">Noelle Holiday</span><img class="sticker" src="https://media.tenor.com/VhckVx4iC3UAAAAj/noelle-deltarune.gif" alt="Noelle Holiday gif" loading="lazy"></div><div class="stack"><span class="chip">Frieren</span><img class="sticker" src="https://media1.tenor.com/m/E1EW9pwYAz4AAAAd/frieren-anime.gif" alt="Frieren gif" loading="lazy"></div></div>
+  </section>
+
+  <section id="movies">
+    <h2>Movies I Really Recommend</h2>
+    <div class="posters">
+      <div class="poster has-img"><img src="https://thumb.wikimedia.org/wikipedia/en/thumb/5/50/AllDogsGotoHeaven.jpg/250px-AllDogsGotoHeaven.jpg" alt="All Dogs Go to Heaven poster" loading="lazy"></div><div class="poster has-img"><img src="https://s3.amazonaws.com/nightjarprod/content/uploads/sites/238/2023/01/24105722/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg" alt="WALL-E poster" loading="lazy"></div><div class="poster has-img"><img src="https://s3.amazonaws.com/nightjarprod/content/uploads/sites/192/2023/08/15115111/vuza0WqY239yBXOadKlGwJsZJFE.jpg" alt="The Truman Show poster" loading="lazy"></div>
+      <div class="poster has-img"><img src="https://www.razorfine.com/wp-content/uploads/2025/07/superman-2025-poster2.jpg" alt="Superman (2025) poster" loading="lazy"></div><div class="poster has-img"><img src="https://m.media-amazon.com/images/M/MV5BNTkwNzJiYTctNzI3NC00NjE1LTlhYjktY2Q5MTdmMWFmNzcxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Project Hail Mary poster" loading="lazy"></div><div class="poster has-img"><img src="https://m.media-amazon.com/images/M/MV5BZTI4YzAxNjUtM2ZhZS00MmFkLWI1YTYtZGViNWM5MzA1NDQxXkEyXkFqcGc@._V1_.jpg" alt="Hoppers poster" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="draw">
+    <h2>Draw Something!</h2>
+    <div class="tools">
+      <button class="btn" id="undo" style="margin:0">Undo</button>
+      <input type="range" id="size" min="2" max="14" step="2" value="4" aria-label="brush size">
+      <input type="color" id="color" value="#000000" aria-label="brush color">
+    </div>
+    <canvas id="pad" width="540" height="340"></canvas>
+  </section>
+
+  <footer>Remember, your life will always have meaning. You are loved. &lt;3</footer>
+  <p class="portfolio"><a href="lj-portfolio.html">Looking for my art portfolio? Click here :)</a></p>
+</div>
+
+<script>
+  // drawing pad
+  var pad = document.getElementById('pad'), ctx = pad.getContext('2d');
+  var sizeEl = document.getElementById('size'), colorEl = document.getElementById('color');
+  var drawing = false, strokes = [], current = null;
+  function pos(e) {
+    var r = pad.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * pad.width / r.width, y: (e.clientY - r.top) * pad.height / r.height };
+  }
+  function redraw() {
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, pad.width, pad.height);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    strokes.forEach(function (s) {
+      ctx.strokeStyle = s.color; ctx.lineWidth = s.size; ctx.beginPath();
+      s.pts.forEach(function (p, i) { i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); });
+      if (s.pts.length === 1) ctx.lineTo(s.pts[0].x + 0.1, s.pts[0].y);
+      ctx.stroke();
+    });
+  }
+  pad.addEventListener('pointerdown', function (e) {
+    drawing = true; pad.setPointerCapture(e.pointerId);
+    current = { color: colorEl.value, size: +sizeEl.value, pts: [pos(e)] };
+    strokes.push(current); redraw();
+  });
+  pad.addEventListener('pointermove', function (e) { if (drawing) { current.pts.push(pos(e)); redraw(); } });
+  ['pointerup', 'pointercancel'].forEach(function (t) { pad.addEventListener(t, function () { drawing = false; }); });
+  document.getElementById('undo').addEventListener('click', function () { strokes.pop(); redraw(); });
+  redraw();
+</script>
+</body>
+</html>

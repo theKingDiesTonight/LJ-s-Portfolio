@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LJ's Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+
+  /* fixed space background: it stays put while the page scrolls */
+  html { background: #02030a; cursor: url("cursor.cur"), auto; }
+  a, summary, label, select, [role=button], input[type=range], input[type=color] { cursor: url("cursor.cur"), pointer; }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background: #02030a url("Resources/body-background.jpg") 85% 20% / cover no-repeat;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 32px 16px;
+    background: transparent;
+    color: #e6f4fa;
+    font-family: 'Playfair Display', serif;
+  }
+  h1 { font-size: clamp(30px, 8vw, 48px); font-weight: 800; text-align: center; color: #fff; }
+
+  /* the big box: padding = the margin between the border and the art */
+  .stack { width: min(960px, 100%); }
+  .back {
+    display: inline-block; margin-top: 12px; padding: 8px 18px;
+    color: #e6f4fa; text-decoration: none; font-size: 15px;
+    background: rgba(28, 7, 11, .80); border: 1px solid #571d27; border-radius: 999px;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .back:hover, .back:focus-visible { background: #29cfe8; border-color: #29cfe8; color: #03121a; }
+  .box {
+    width: 100%;
+    background: rgba(28, 7, 11, .80);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.45);
+    border: 1px solid #571d27;
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  /* packed gallery: every row is filled edge to edge, no empty gaps */
+  .gallery { display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-start; }
+  .item {
+    --ar: calc(var(--w) / var(--h));
+    flex-grow: calc(var(--ar) * 100);
+    flex-basis: calc(var(--ar) * 195px);
+    aspect-ratio: var(--w) / var(--h);
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    padding: 0;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #3a1226, #4a0e18);
+    color: #8aa9bd;
+    font: inherit;
+    font-size: 15px;
+    cursor: url("cursor.cur"), pointer;
+  }
+  .item .label { position: absolute; inset: 0; display: grid; place-items: center; }
+  .item img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .25s ease, filter .25s ease;
+  }
+  .item:hover img { transform: scale(1.03); filter: brightness(1.08); }
+  .item:focus-visible { outline: 2px solid #29cfe8; outline-offset: 2px; }
+
+  /* lightbox (big view on the same page) */
+  .lb {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(5, 5, 9, .92);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .lb[hidden], .lb [hidden] { display: none !important; }
+  .lb figure { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 100%; }
+  .lb img { max-width: min(92vw, 1400px); max-height: 84vh; width: auto; height: auto; border-radius: 6px; display: block; }
+  .lb .fallback { height: min(80vh, 640px); display: grid; place-items: center; background: linear-gradient(135deg, #3a1226, #4a0e18); color: #8aa9bd; border-radius: 6px; max-width: 92vw; }
+  .lb figcaption { color: #8aa9bd; font-size: 15px; }
+  .lb .lb-title { color: #fff; font-size: clamp(22px, 4.5vw, 30px); font-weight: 800; text-align: center; line-height: 1.2; margin-top: -4px; }
+  .lb button { position: absolute; background: rgba(255,255,255,.08); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 26px; line-height: 1; cursor: url("cursor.cur"), pointer; transition: background .2s; }
+  .lb button:hover { background: #29cfe8; color: #03121a; }
+  .lb .close { top: 16px; right: 16px; }
+  .lb .prev { left: 16px; top: 50%; transform: translateY(-50%); }
+  .lb .next { right: 16px; top: 50%; transform: translateY(-50%); }
+</style>
+</head>
+<body>
+  <h1>LJ's Portfolio</h1>
+
+  <div class="stack">
+  <div class="box">
+    <div class="gallery" id="gallery">
+      <button class="item" style="--w:1302;--h:1565" data-src="Resources/art-1.png" data-title="Lorraine" aria-label="Open Art 1"><span class="label">Art 1</span><img src="Resources/art-1.png" alt="Art 1" loading="lazy" onerror="this.remove()"></button>
+      <button class="item" style="--w:2048;--h:1900" data-src="Resources/art-2.png" data-title="From Poland With Love" aria-label="Open Art 2"><span class="label">Art 2</span><img src="Resources/art-2.png" alt="Art 2" loading="lazy" onerror="this.remove()"></button>
+      <button class="item" style="--w:2000;--h:2650" data-src="Resources/art-3.png" data-title="Catgirl Magazine" aria-label="Open Art 3"><span class="label">Art 3</span><img src="Resources/art-3.png" alt="Art 3" loading="lazy" onerror="this.remove()"></button>
+      <button class="item" style="--w:2299;--h:3085" data-src="Resources/art-4.png" data-title="The Bunny With Eyes" aria-label="Open Art 4"><span class="label">Art 4</span><img src="Resources/art-4.png" alt="Art 4" loading="lazy" onerror="this.remove()"></button>
+      <button class="item" style="--w:1517;--h:2048" data-src="Resources/art-5.png" data-title="Thanks For Today" aria-label="Open Art 5"><span class="label">Art 5</span><img src="Resources/art-5.png" alt="Art 5" loading="lazy" onerror="this.remove()"></button>
+      <button class="item" style="--w:2470;--h:2470" data-src="Resources/art-6.png" data-title="You'll Be Fixed" aria-label="Open Art 6"><span class="label">Art 6</span><img src="Resources/art-6.png" alt="Art 6" loading="lazy" onerror="this.remove()"></button>
+      <button class="item" style="--w:1838;--h:1834" data-src="Resources/art-7.png" data-title="Me!" aria-label="Open Art 7"><span class="label">Art 7</span><img src="Resources/art-7.png" alt="Art 7" loading="lazy" onerror="this.remove()"></button>
+      <button class="item" style="--w:2000;--h:2000" data-src="Resources/art-8.png" data-title="Nonchalant" aria-label="Open Art 8"><span class="label">Art 8</span><img src="Resources/art-8.png" alt="Art 8" loading="lazy" onerror="this.remove()"></button>
+      <button class="item" style="--w:2000;--h:2600" data-src="Resources/art-9.png" data-title="Girl In The Mirror" aria-label="Open Art 9"><span class="label">Art 9</span><img src="Resources/art-9.png" alt="Art 9" loading="lazy" onerror="this.remove()"></button>
+      <button class="item" style="--w:2300;--h:2900" data-src="Resources/art-10.png" data-title="Doki Doki (My Heart Flutters)" aria-label="Open Art 10"><span class="label">Art 10</span><img src="Resources/art-10.png" alt="Art 10" loading="lazy" onerror="this.remove()"></button>
+    </div>
+  </div>
+  <a class="back" href="mypage.html">← Back to the House</a>
+  </div>
+
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged art">
+    <button class="close" aria-label="Close">&times;</button>
+    <button class="prev" aria-label="Previous">&#8249;</button>
+    <figure>
+      <img id="lbImg" alt="">
+      <div class="fallback" id="lbFallback" hidden></div>
+      <figcaption id="lbCap"></figcaption>
+      <div class="lb-title" id="lbTitle"></div>
+    </figure>
+    <button class="next" aria-label="Next">&#8250;</button>
+  </div>
+
+<script>
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+  var fb = document.getElementById('lbFallback'), cap = document.getElementById('lbCap'), ttl = document.getElementById('lbTitle');
+  var cur = 0;
+
+  function show(i) {
+    cur = (i + items.length) % items.length;
+    var it = items[cur];
+    var w = it.style.getPropertyValue('--w'), h = it.style.getPropertyValue('--h');
+    cap.textContent = 'Art ' + (cur + 1);
+    ttl.textContent = it.getAttribute('data-title') || '';
+    fb.hidden = true; lbImg.hidden = false;
+    lbImg.onerror = function () {
+      lbImg.hidden = true;
+      fb.hidden = false;
+      fb.style.aspectRatio = w + ' / ' + h;
+      fb.textContent = 'Art ' + (cur + 1);
+    };
+    lbImg.alt = 'Art ' + (cur + 1);
+    lbImg.src = it.getAttribute('data-src');
+  }
+  function openLb(i) { show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; }
+  function closeLb() { lb.hidden = true; document.body.style.overflow = ''; lbImg.removeAttribute('src'); }
+
+  items.forEach(function (it, i) { it.addEventListener('click', function () { openLb(i); }); });
+  lb.querySelector('.close').addEventListener('click', closeLb);
+  lb.querySelector('.prev').addEventListener('click', function () { show(cur - 1); });
+  lb.querySelector('.next').addEventListener('click', function () { show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.target && e.target.tagName === 'INPUT') return; // typing in the chat box
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+</script>
+
+<!-- Portfolio AI Assistant -->
+<div id="chatbot-container">
+    <button id="chatbot-toggle" aria-label="Open portfolio assistant">💬</button>
+
+    <div id="chatbot-window" class="chat-hidden" role="dialog" aria-label="Portfolio assistant">
+        <div class="chat-header">
+            <div>
+                <strong>Art Assistant</strong>
+                <small>Ask about the pieces in LJ's Portfolio</small>
+            </div>
+            <button id="chatbot-close" aria-label="Close chat">✕</button>
+        </div>
+
+        <div id="chatbot-messages" aria-live="polite">
+            <div class="bot-message">Hi! I can describe the art pieces in this portfolio. Ask about a piece by number, like "What does Art 3 look like?"</div>
+        </div>
+
+        <div class="chat-suggestions">
+            <button data-question="What does Art 1 look like?">Describe Art 1</button>
+            <button data-question="How many pieces are in this portfolio?">How many pieces?</button>
+            <button data-question="Tell me about the artist.">About the artist</button>
+        </div>
+
+        <form id="chatbot-form">
+            <input id="chatbot-input" type="text" placeholder="Ask about a piece..." maxlength="1000" autocomplete="off" required>
+            <button type="submit" aria-label="Send">➤</button>
+        </form>
+    </div>
+</div>
+
+<link rel="stylesheet" href="chatbot.css">
+<script src="chatbot.js" defer></script>
+</body>
+</html>
