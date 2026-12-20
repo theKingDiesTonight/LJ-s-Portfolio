@@ -1,0 +1,7 @@
+# The site lives in the MyWebsite folder. It is plain HTML/CSS/JS with no
+# build step, plus one Netlify Function for the portfolio chat assistant.
+[build]
+  base = "MyWebsite"
+  # Relative to the base directory.
+  publish = "public"
+  functions = "netlify/functions"
