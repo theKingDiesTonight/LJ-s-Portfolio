@@ -1,5 +1,4 @@
 [build]
-  # The website files sit in the main folder, so publish it as-is.
   publish = "public"
 
 [functions]

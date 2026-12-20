@@ -1,5 +1,3 @@
-// Portfolio chatbot front end.
-// Talks to the Netlify Function at /.netlify/functions/portfolio-chat
 
 const toggle = document.getElementById("chatbot-toggle");
 const closeBtn = document.getElementById("chatbot-close");
@@ -13,8 +11,6 @@ const suggestions = document.querySelector(".chat-suggestions");
 let conversation = [];
 let waiting = false;
 
-// Opening line: one is picked at random every time the page loads or refreshes.
-// "[#]" becomes a random piece number from 1 to 10.
 const GREETINGS = [
     "Kamusta! Are you interested in hearing about the background and description of each pieces? Let me know!",
     "Cool and ready to take off! Hit me up with questions about his art pieces!",
@@ -31,7 +27,6 @@ const GREETINGS = [
     "Hello my dear starlight! Glad to have you back here, want to ask more?"
 ];
 
-// Very rare surprise (about 1 in 33 page loads).
 const RARE_GREETING = "¡Hola mi querido! ¿Sientes curioso por la galería? ¡Solo avísame amigo!";
 const RARE_CHANCE = 0.03;
 
@@ -44,8 +39,6 @@ function pickGreeting() {
     return line.replace("[#]", piece);
 }
 
-// Polite messages (thanks / goodbye) get a quick in-character reply from this list.
-// They are answered right here, so they cost nothing and need no server call.
 const THANKS_LINES = [
     "Aww, you're so welcome, starlight! Ask me anything else about the gallery, I've got plenty more!",
     "Salamat sa'yo! Happy to help. Got another piece you're curious about?",
@@ -73,8 +66,6 @@ const THANKS_RE = /\b(thanks?|thank (you|u)|thx|tysm|ty|appreciate (it|that|this
 
 const lastPleasantry = { thanks: -1, bye: -1 };
 
-// Returns "thanks", "bye", or null. Only short, question-free messages count,
-// so "thanks! what about Art 3?" still goes to the real assistant.
 function pleasantryKind(text) {
     const t = text.toLowerCase().trim();
     if (t.length > 60 || /[?\d]/.test(t)) return null;
@@ -90,14 +81,12 @@ function pleasantryReply(kind) {
     const list = kind === "bye" ? BYE_LINES : THANKS_LINES;
     let i = Math.floor(Math.random() * list.length);
 
-    // Never say the same line twice in a row.
     if (i === lastPleasantry[kind]) i = (i + 1) % list.length;
     lastPleasantry[kind] = i;
 
     return list[i];
 }
 
-// Replace the static fallback line from the HTML (it stays if this script fails).
 const firstMessage = messages.querySelector(".bot-message");
 if (firstMessage) firstMessage.textContent = pickGreeting();
 
@@ -112,7 +101,6 @@ closeBtn.addEventListener("click", () => {
     windowChat.classList.add("chat-hidden");
 });
 
-// Escape closes the chat only while the cursor is inside it.
 windowChat.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
         windowChat.classList.add("chat-hidden");
@@ -125,7 +113,6 @@ function addMessage(text, sender) {
 
     message.className = sender === "user" ? "user-message" : "bot-message";
 
-    // textContent keeps anything typed or returned from being read as HTML.
     message.textContent = text;
 
     messages.appendChild(message);
@@ -134,7 +121,6 @@ function addMessage(text, sender) {
     return message;
 }
 
-// Shown when the server can't be reached at all (offline, page opened locally, outage).
 const CONNECTION_ERRORS = [
     "Oh no, I lost my connection for a sec! Sorry about that, starlight. Could you try again?",
     "Yikes, the stars didn't line up and I couldn't reach my brain just now! Sorry for the trouble, please try again in a moment!",
@@ -162,10 +148,8 @@ async function sendMessage(text) {
     conversation.push({ role: "user", content: text });
     input.value = "";
 
-    // Suggestion chips have done their job after the first question.
     if (suggestions) suggestions.remove();
 
-    // Thanks / goodbye: answer in character right here, no AI call needed.
     const pleasantry = pleasantryKind(text);
     if (pleasantry) {
         const reply = pleasantryReply(pleasantry);
@@ -192,7 +176,6 @@ async function sendMessage(text) {
         const data = await response.json();
 
         if (!response.ok) {
-            // The server's error text is already written in the bot's voice.
             const friendly = new Error(data.error || "Chat request failed.");
             friendly.friendly = Boolean(data.error);
             throw friendly;
@@ -201,10 +184,8 @@ async function sendMessage(text) {
         loading.textContent = data.reply;
         conversation.push({ role: "assistant", content: data.reply });
 
-        // Keep the history short so requests stay small and cheap.
         conversation = conversation.slice(-12);
     } catch (error) {
-        // Drop the unanswered question so the history stays valid.
         conversation.pop();
 
         loading.textContent = error.friendly ? error.message : connectionErrorLine();

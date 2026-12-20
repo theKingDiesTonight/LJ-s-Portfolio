@@ -10,7 +10,6 @@
 <style>
   * { box-sizing: border-box; margin: 0; }
 
-  /* fixed space background: it stays put while the page scrolls */
   html { background: #02030a; cursor: url("cursor.cur"), auto; }
   a, summary, label, select, [role=button], input[type=range], input[type=color] { cursor: url("cursor.cur"), pointer; }
   body::before {
@@ -31,7 +30,6 @@
   }
   h1 { font-size: clamp(30px, 8vw, 48px); font-weight: 800; text-align: center; color: #fff; }
 
-  /* the big box: padding = the margin between the border and the art */
   .stack { width: min(960px, 100%); }
   .back {
     display: inline-block; margin-top: 12px; padding: 8px 18px;
@@ -51,7 +49,6 @@
     padding: 16px;
   }
 
-  /* packed gallery: every row is filled edge to edge, no empty gaps */
   .gallery { display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-start; }
   .item {
     --ar: calc(var(--w) / var(--h));
@@ -80,7 +77,6 @@
   .item:hover img { transform: scale(1.03); filter: brightness(1.08); }
   .item:focus-visible { outline: 2px solid #29cfe8; outline-offset: 2px; }
 
-  /* lightbox (big view on the same page) */
   .lb {
     position: fixed; inset: 0; z-index: 100;
     background: rgba(5, 5, 9, .92);
@@ -165,14 +161,13 @@
   lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
   document.addEventListener('keydown', function (e) {
     if (lb.hidden) return;
-    if (e.target && e.target.tagName === 'INPUT') return; // typing in the chat box
+    if (e.target && e.target.tagName === 'INPUT') return;
     if (e.key === 'Escape') closeLb();
     if (e.key === 'ArrowLeft') show(cur - 1);
     if (e.key === 'ArrowRight') show(cur + 1);
   });
 </script>
 
-<!-- Portfolio AI Assistant -->
 <div id="chatbot-container">
     <button id="chatbot-toggle" aria-label="Open portfolio assistant">💬</button>
 

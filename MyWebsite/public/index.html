@@ -18,7 +18,6 @@
   }
   * { box-sizing: border-box; margin: 0; }
 
-  /* fixed space background: it stays put while the page scrolls */
   html { background: #02030a; cursor: url("cursor.cur"), auto; }
   a, summary, label, select, [role=button], input[type=range], input[type=color] { cursor: url("cursor.cur"), pointer; }
   body::before {
@@ -33,7 +32,6 @@
   }
   .wrap { max-width: 600px; margin: 0 auto; padding: 0 16px 64px; }
 
-  /* banner + nav */
   header { text-align: center; padding: 48px 0 20px; }
   header small { font-family: 'Rock Salt', cursive; color: var(--muted); font-size: 14px; display: block; }
   header h1 { color: #fff; font-family: 'Playfair Display', serif; font-size: clamp(34px, 9vw, 52px); font-weight: 800; margin-top: 6px; }
@@ -41,7 +39,6 @@
   nav a { font-family: 'PT Sans Narrow', sans-serif; font-size: 18px; color: var(--text); text-decoration: none; padding: 4px 14px; border-radius: 4px; transition: background .2s; }
   nav a:hover { background: var(--accent); color: #03121a; }
 
-  /* cards */
   section { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 8px 30px rgba(0,0,0,.45); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 20px; }
   h2 { font-family: 'Rock Salt', cursive; font-size: 18px; margin-bottom: 12px; }
   h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 14px 0 4px; }
@@ -49,7 +46,6 @@
   .tag { color: var(--muted); font-family: 'PT Sans Narrow', sans-serif; font-size: 18px; }
   hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
 
-  /* profile */
   .profile { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; }
   .avatar { width: 120px; height: 120px; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(135deg, #4a0e18, #3a1226); display: grid; place-items: center; font-size: 40px; }
   .avatar { overflow: hidden; }
@@ -58,7 +54,6 @@
   .profile .meta { color: var(--muted); font-size: 14px; }
   @media (max-width: 440px) { .profile { grid-template-columns: 1fr; text-align: center; } .avatar { margin: 0 auto; } }
 
-  /* featured song */
   .song { display: flex; align-items: center; gap: 14px; }
   .song { gap: 18px; }
   .cover { width: clamp(120px, 32vw, 170px); aspect-ratio: 1 / 1; flex-shrink: 0; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(135deg, #3a1226, #4a0e18); display: grid; place-items: center; font-size: 44px; color: var(--muted); overflow: hidden; }
@@ -76,7 +71,6 @@
   .thumb { width: 54px; height: 54px; flex-shrink: 0; border-radius: 6px; border: 1px solid var(--line); background: linear-gradient(135deg, #3a1226, #4a0e18); display: grid; place-items: center; color: var(--muted); font-size: 20px; overflow: hidden; }
   .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  /* chips */
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 14px; color: #c3d8e4; }
   #interests { padding-bottom: 6px; }
@@ -84,14 +78,12 @@
   .stack { display: flex; flex-direction: column; align-items: center; gap: 22px; }
   .sticker { width: 52px; height: 52px; object-fit: contain; display: block; }
 
-  /* posters */
   .posters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .poster { aspect-ratio: 2 / 3; border-radius: 6px; border: 1px solid var(--line); display: grid; place-items: center; text-align: center; padding: 8px; font-size: 13px; color: var(--muted); background: linear-gradient(160deg, #3b1219, #1e080c); transition: transform .2s; }
   .poster:hover { transform: translateY(-3px) rotate(-1deg); }
   .poster.has-img { padding: 0; overflow: hidden; }
   .poster.has-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 
-  /* ask box + canvas */
   button.btn { margin-top: 8px; background: var(--text); color: #111; border: 0; border-radius: 6px; padding: 8px 16px; font: inherit; font-weight: 700; cursor: url("cursor.cur"), pointer; transition: background .2s, color .2s; }
   button.btn:hover { background: var(--accent); color: #03121a; }
   .note { font-size: 13px; color: var(--muted); margin-top: 6px; min-height: 1.2em; }
@@ -189,7 +181,6 @@
 </div>
 
 <script>
-  // drawing pad
   var pad = document.getElementById('pad'), ctx = pad.getContext('2d');
   var sizeEl = document.getElementById('size'), colorEl = document.getElementById('color');
   var drawing = false, strokes = [], current = null;

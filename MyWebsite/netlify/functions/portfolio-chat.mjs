@@ -1,14 +1,3 @@
-// Netlify Function: answers visitor questions about the art in LJ's Portfolio.
-// The API key stays here on the server (set as a Netlify environment variable),
-// never in the HTML or JavaScript that visitors can read.
-
-/* ------------------------------------------------------------------ *
- *  EDIT THIS SECTION: what the assistant knows about your art.
- *  Replace each [bracketed] text with a real title and description.
- *  The assistant only describes what you write here. A piece left in
- *  [brackets] is treated as "no description yet", so it won't make
- *  anything up.
- * ------------------------------------------------------------------ */
 const OWNER = "LJ";
 const ABOUT_THE_ARTIST = "Lance Jiro Marteja, or \"LJ\" for short, is a 21-year-old artist from Manila, in the National Capital Region of the Philippines. LJ uses he/they/any pronouns, so either \"he\" or \"they\" is fine when talking about him. LJ aspires to become famous on the internet someday, in the hope of buying his loved ones and close friends their favorite things. He is willing to adapt to any situation when it comes to art and is ready to have his skills challenged. He dreams of making connections within the art industry and working for notable figures on the internet, especially on Twitter. His favorite car is the Toyota GR Supra, the 5th-generation Supra, and someday he wants to own one.";
 
@@ -24,8 +13,6 @@ const PIECES = [
   { id: 9,  title: "Girl In The Mirror", description: "A commissioned piece by LJ's closest friend, depicting the friend's persona, a character named Ren. It shows a chubby young woman taking a mirror selfie, holding her phone up in front of her face with one hand and resting the other hand on her hip. She has a short, side-parted bob haircut, round wire-rimmed glasses, and a playful, teasing expression: one eyebrow lowered, a wide eye peeking out beside the phone and a sly smirk. She wears a thin spaghetti-strap crop top and loose, low-slung pajama pants covered in mixed designs so the outfit stands out as unique, including strawberries, hearts (one with a smiling face), clouds, and little bats. Visible stitching runs along the pants, which also emphasizes the pockets. On the back of her phone is a sticker of Scaramouche from Genshin Impact. It is a clean lineart-style piece in flat gray-lavender tones with bold black outlines and a light grain texture on an off-white background, drawn from the head down to the thighs. The artist's \"safeinthishouse\" signature runs along her right arm. Artist's note: \"I do have another type actually.\" Additional note from the artist: \"Women of all sizes and shapes are beautiful, to be honest.\" Made on July 12, 2026." },
   { id: 10, title: "Doki Doki (My Heart Flutters)", description: "The last piece in the portfolio, made by LJ as an art trade with another mutual. LJ asked the mutual to draw his persona, and in return he drew what they requested: a fan art depiction of Sayori from Doki Doki Literature Club, in LJ's style. Sayori winks at the viewer with her tongue stuck out, a playful yet slightly shy expression, and makes a heart shape with her hands, as if she is infatuated with or likes the viewer. Her outfit stays close to her original schoolgirl design: a muted brown blazer worn open, an orange knit vest with a red diamond pattern, a white collared button shirt underneath with a thin red ribbon tied at the collar, and a large red bow in her hair as an accessory. She has short, messy peach-colored hair with long side bangs, and big blue eyes (one is closed in the wink). It is a soft, warm, vibrant piece with bold black outlines, flat colors with gentle shading and a light grain texture on an off-white background. Small pink hearts, sparkles and little accent lines float around her, and the artist's \"safeinthishouse\" signature is on the left. Artist's note: \"This piece was my turning point.\" Additional note from the artist: \"This piece in particular was where I developed my signature art style that carries over to my other drawings, not too cartoony, not too anime-like. Just the right amount needed to make it look soft, warm and vibrant to look at. Still one of the pieces I applaud a lot.\" Made on August 16, 2026." },
 ];
-
-/* ------------------------------------------------------------------ */
 
 const isFilled = (text) => typeof text === "string" && text.trim() !== "" && !text.trim().startsWith("[");
 
@@ -77,9 +64,6 @@ RULES
 - Keep answers short, bubbly, and clear (under about 120 words).
 `;
 
-/* Basic abuse protection: a small per-visitor limit.
-   This lives in the function's memory, so it is best-effort and resets when
-   the function restarts. It still stops casual hammering. */
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 20;
 const hits = new Map();
@@ -97,7 +81,6 @@ function isRateLimited(key) {
   return false;
 }
 
-// Friendly error messages shown to visitors (same playful voice as the greetings).
 const ERRORS = {
   tooMany: "Whoa there, starlight, you're on a roll! I need a quick breather, so please come back in a few minutes and we'll keep chatting. Sorry for the wait!",
   scrambled: "Hmm, that message got scrambled on its way to me! Sorry about that, starlight. Could you try sending it again?",
@@ -162,8 +145,6 @@ export default async (request, context) => {
       );
     }
 
-    // Works with OpenAI directly. If your site uses Netlify's AI Gateway,
-    // Netlify supplies OPENAI_BASE_URL for you and this picks it up.
     const baseUrl = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
 
     const aiResponse = await fetch(`${baseUrl}/responses`, {
