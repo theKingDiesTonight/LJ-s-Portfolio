@@ -1,6 +1,6 @@
 #chatbot-container {
     position: fixed;
-    bottom: 22px;
+    bottom: 76px;
     right: 22px;
     z-index: 9999;
     font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
@@ -29,7 +29,7 @@
     right: 0;
     width: 360px;
     height: 500px;
-    max-height: calc(100dvh - 110px);
+    max-height: calc(100dvh - 170px);
     background: rgba(28, 7, 11, .96);
     color: #e6f4fa;
     border: 1px solid #571d27;
@@ -169,7 +169,7 @@
 @media (max-width: 480px) {
     #chatbot-container {
         right: 14px;
-        bottom: 14px;
+        bottom: 76px;
     }
 
     #chatbot-window {
